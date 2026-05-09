@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司理念 - 智能垃圾分类存储机器人</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:#f8fafc;--bg-card:#fff;--text:#1e293b;--text2:#64748b;
+            --accent:#2563eb;--accent-light:#eff6ff;--border:#e2e8f0;
+            --shadow:0 4px 24px rgba(0,0,0,0.06);--radius:20px;
+            --font-display:'Orbitron','Noto Sans SC',sans-serif;
+            --font-body:'Noto Sans SC','Segoe UI',sans-serif;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;}
+        .top-nav{
+            position:fixed;top:0;left:0;right:0;z-index:1000;
+            background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);
+            border-bottom:1px solid var(--border);
+            padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px;
+        }
+        .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
+        .nav-logo{width:34px;height:34px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;}
+        .nav-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;letter-spacing:1px;}
+        .nav-title span{color:var(--accent);}
+        .nav-actions{display:flex;align-items:center;gap:12px;}
+        .nav-link{color:var(--text2);text-decoration:none;font-size:0.9rem;font-weight:500;padding:6px 14px;border-radius:8px;transition:0.2s;}
+        .nav-link:hover{color:var(--accent);background:var(--accent-light);}
+        .nav-link.active{color:var(--accent);font-weight:600;}
+        .lang-btn{background:var(--accent);color:#fff;border:none;padding:7px 16px;border-radius:20px;cursor:pointer;font-size:0.8rem;font-weight:500;transition:0.2s;}
+        .lang-btn:hover{background:#1d4ed8;}
+
+        .page-content{max-width:1050px;margin:0 auto;padding:100px 5% 50px;}
+        .page-hero{text-align:center;margin-bottom:50px;}
+        .page-hero h1{font-family:var(--font-display);font-size:2.5rem;letter-spacing:2px;}
+        .hero-line{width:60px;height:3px;background:var(--accent);margin:14px auto;}
+        .page-hero p{color:var(--text2);font-size:1.1rem;}
+
+        .quote-banner{
+            background:linear-gradient(135deg,var(--accent),#1d4ed8);
+            color:#fff;text-align:center;padding:40px 20px;border-radius:var(--radius);margin-bottom:40px;
+        }
+        .quote-banner .big{font-family:var(--font-display);font-size:1.8rem;font-weight:700;letter-spacing:2px;}
+        .quote-banner .sub{font-size:1rem;opacity:0.85;margin-top:8px;}
+
+        .mission-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px;}
+        .mission-card{
+            background:var(--bg-card);border:1px solid var(--border);
+            border-radius:var(--radius);padding:30px 24px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.03);transition:0.3s;
+        }
+        .mission-card:hover{box-shadow:0 8px 28px rgba(37,99,235,0.1);transform:translateY(-3px);}
+        .mission-card h3{font-family:var(--font-display);color:var(--accent);margin-bottom:12px;}
+        .mission-card p{color:var(--text2);font-size:0.95rem;line-height:1.7;}
+
+        .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;}
+        .value-card{
+            background:var(--bg-card);border:1px solid var(--border);
+            border-radius:16px;padding:24px 16px;text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.03);transition:0.3s;
+        }
+        .value-card:hover{box-shadow:0 8px 28px rgba(37,99,235,0.1);transform:translateY(-3px);}
+        .value-icon{font-size:2rem;margin-bottom:10px;}
+        .value-card h4{font-family:var(--font-display);font-size:1rem;color:var(--accent);margin-bottom:6px;}
+        .value-card p{color:var(--text2);font-size:0.8rem;}
+
+        footer{text-align:center;padding:28px 5%;color:var(--text2);font-size:0.8rem;border-top:1px solid var(--border);margin-top:30px;}
+        footer .line{width:50px;height:2px;background:var(--accent);margin:8px auto 0;}
+        @media(max-width:768px){
+            .mission-row{grid-template-columns:1fr;}
+            .values-grid{grid-template-columns:1fr 1fr;}
+        }
+    </style>
+</head>
+<body>
+<nav class="top-nav">
+    <a href="index.html" class="nav-brand">
+        <div class="nav-logo">♻</div>
+        <div class="nav-title">Smart<span>Sort</span></div>
+    </a>
+    <div class="nav-actions">
+        <a href="index.html" class="nav-link" data-key="nav_home">首页</a>
+        <a href="about.html" class="nav-link" data-key="nav_about">关于</a>
+        <a href="team.html" class="nav-link" data-key="nav_team">团队</a>
+        <a href="philosophy.html" class="nav-link active" data-key="nav_phil">理念</a>
+        <button class="lang-btn" id="langBtn">🌐 English</button>
+    </div>
+</nav>
+<div class="page-content">
+    <div class="page-hero">
+        <h1 data-key="title">公司理念</h1>
+        <div class="hero-line"></div>
+        <p data-key="sub">垃圾分对有限公司 · SortRight Co., Ltd.</p>
+    </div>
+    <div class="quote-banner">
+        <p class="big" data-key="quote">"垃圾分对，绿色未来"</p>
+        <p class="sub" data-key="quote_sub">Sort Right, Green Future</p>
+    </div>
+    <div class="mission-row">
+        <div class="mission-card">
+            <h3>🎯 <span data-key="mission_title">我们的使命</span></h3>
+            <p data-key="mission_desc">用智能硬件和物联网技术，重新定义垃圾分类方式。让每一份垃圾都去到该去的地方，让分类零误差。</p>
+        </div>
+        <div class="mission-card">
+            <h3>🔭 <span data-key="vision_title">我们的愿景</span></h3>
+            <p data-key="vision_desc">让每一座城市、每一个社区，都拥有全自动、零差错的垃圾分类存储系统，用科技守护绿色地球。</p>
+        </div>
+    </div>
+    <div class="values-grid">
+        <div class="value-card"><span class="value-icon">🎯</span><h4 data-key="v1t">精准</h4><p data-key="v1d">颜色传感器毫秒级识别，分类准确率行业领先</p></div>
+        <div class="value-card"><span class="value-icon">🧠</span><h4 data-key="v2t">智能</h4><p data-key="v2d">FPGA核心控制，全自动运行，无需人工干预</p></div>
+        <div class="value-card"><span class="value-icon">📡</span><h4 data-key="v3t">互联</h4><p data-key="v3d">L610实时上报，垃圾桶状态一手掌握</p></div>
+        <div class="value-card"><span class="value-icon">🌍</span><h4 data-key="v4t">责任</h4><p data-key="v4d">用科技守护环境，为绿色地球贡献力量</p></div>
+    </div>
+</div>
+<footer><p data-key="footer">© 2026 智能垃圾分类存储机器人项目组</p><div class="line"></div></footer>
+
+<script>
+    const zh = {
+        nav_home:'首页',nav_about:'关于',nav_team:'团队',nav_phil:'理念',
+        title:'公司理念',sub:'垃圾分对有限公司 · SortRight Co., Ltd.',
+        quote:'"垃圾分对，绿色未来"',quote_sub:'Sort Right, Green Future',
+        mission_title:'我们的使命',mission_desc:'用智能硬件和物联网技术，重新定义垃圾分类方式。让每一份垃圾都去到该去的地方，让分类零误差。',
+        vision_title:'我们的愿景',vision_desc:'让每一座城市、每一个社区，都拥有全自动、零差错的垃圾分类存储系统，用科技守护绿色地球。',
+        v1t:'精准',v1d:'颜色传感器毫秒级识别，分类准确率行业领先',
+        v2t:'智能',v2d:'FPGA核心控制，全自动运行，无需人工干预',
+        v3t:'互联',v3d:'L610实时上报，垃圾桶状态一手掌握',
+        v4t:'责任',v4d:'用科技守护环境，为绿色地球贡献力量',
+        footer:'© 2026 智能垃圾分类存储机器人项目组'
+    };
+    const en = {
+        nav_home:'Home',nav_about:'About',nav_team:'Team',nav_phil:'Philosophy',
+        title:'Our Philosophy',sub:'SortRight Co., Ltd.',
+        quote:'"Sort Right, Green Future"',quote_sub:'Sort Right, Green Future',
+        mission_title:'Our Mission',mission_desc:'Redefine garbage sorting with intelligent hardware and IoT technology. Let every piece of waste go where it belongs, with zero error.',
+        vision_title:'Our Vision',vision_desc:'Every city, every community equipped with fully automatic, zero-error garbage sorting systems. Protecting the green earth with technology.',
+        v1t:'Precision',v1d:'Millisecond color sensor recognition, industry-leading accuracy',
+        v2t:'Intelligence',v2d:'FPGA core control, fully automatic, no human intervention',
+        v3t:'Connectivity',v3d:'L610 real-time reporting, bin status at your fingertips',
+        v4t:'Responsibility',v4d:'Protecting the environment with technology, for a green planet',
+        footer:'© 2026 Smart Garbage Sorting Robot Team'
+    };
+    const dict = {zh, en};
+    let current = 'zh';
+    function apply(lang) {
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.dataset.key;
+            if (dict[lang][key]) el.textContent = dict[lang][key];
+        });
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+        current = current === 'zh' ? 'en' : 'zh';
+        document.getElementById('langBtn').textContent = current === 'zh' ? '🌐 English' : '🌐 中文';
+        apply(current);
+    });
+    apply('zh');
+</script>
+</body>
+</html>
